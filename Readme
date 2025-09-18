@@ -1,0 +1,210 @@
+openapi: 3.0.0
+info:
+  title: Trainer & Course Management API
+  description: REST APIs for managing trainers and courses
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Local server
+
+paths:
+  /trainers/register:
+    post:
+      summary: Register a new trainer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Trainer'
+      responses:
+        '200':
+          description: Trainer registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trainer'
+
+  /trainers/login:
+    post:
+      summary: Login trainer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+
+  /courses/add/{trainerId}:
+    post:
+      summary: Add a course for a trainer
+      parameters:
+        - in: path
+          name: trainerId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+      responses:
+        '200':
+          description: Course added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+
+  /courses/all:
+    get:
+      summary: Get all courses
+      responses:
+        '200':
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+
+  /courses/update/{id}:
+    put:
+      summary: Update a course by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+      responses:
+        '200':
+          description: Course updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+
+  /courses/delete/{id}:
+    delete:
+      summary: Delete a course by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Course deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+
+  /courses/subject/{subjectName}:
+    get:
+      summary: Get courses by subject name
+      parameters:
+        - in: path
+          name: subjectName
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Courses by subject
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+
+  /courses/trainer/{trainerId}:
+    get:
+      summary: Get all courses by trainer ID
+      parameters:
+        - in: path
+          name: trainerId
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Courses by trainer
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+
+components:
+  schemas:
+    Trainer:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        trainerName:
+          type: string
+          example: Varshitha
+        email:
+          type: string
+          example: varshitha@example.com
+        password:
+          type: string
+          example: 12345
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        courseName:
+          type: string
+          example: Spring Boot Basics
+        subjectName:
+          type: string
+          example: Java
+        description:
+          type: string
+          example: Learn Spring Boot step by step
+        trainer:
+          $ref: '#/components/schemas/Trainer'
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          example: varshitha@example.com
+        password:
+          type: string
+          example: 12345
